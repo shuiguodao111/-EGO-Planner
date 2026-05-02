@@ -42,4 +42,23 @@ Due to the headless nature of the high-performance cloud server, standard RViz s
 **1. Start VNC Server (Cloud Side):**
 ```bash
 vncserver -localhost no :1
->>>>>>> 57c162ebd0ef24d02336057e91a0fb330e7b4db4
+
+2. Establish SSH Tunnel (Local Side):
+Securely forward the VNC traffic to the local machine:
+code
+Bash
+ssh -L 15901:127.0.0.1:5901 root@<YOUR_IP> -p <YOUR_PORT>
+
+3. Local Connection:
+Open VNC Viewer and connect to 127.0.0.1:15901.
+🏃‍♂️ How to Run
+Once the VNC desktop is accessed, compile and launch the simulation:
+code
+Bash
+source devel/setup.bash
+roslaunch ego_planner simple_run.launch
+
+
+📡 Data Interfaces
+Target Injection: /waypoint_generator/waypoints
+B-spline Trajectory Output: /planning/bspline
